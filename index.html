@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：桃山文化・寛永期の文化</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #451a03 0%, #92400e 45%, #115e59 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-palette"></i> 高校日本史探究 プリントNo.33 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>桃山文化・寛永期の文化 マスタークイズ</span>
+        </h1>
+        <p class="text-amber-100 text-xs md:text-sm mt-1">姫路城・障壁画・茶の湯・阿国歌舞伎・南蛮文化から、朱子学・日光東照宮・桂離宮・俵屋宗達・本阿弥光悦まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-amber-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-gopuram"></i><i class="fa-solid fa-paintbrush"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">桃山文化・寛永期の文化 全20問クイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.33の全範囲を網羅した4択小テストです。<br>
+                城郭建築（姫路城・妙喜庵待庵・西本願寺飛雲閣・都久夫須麻神社本殿）・障壁画（狩野永徳・山楽・長谷川等伯・海北友松）・茶道（千利休・天下の三宗匠・大名茶人）・阿国歌舞伎・人形浄瑠璃・南蛮文化・生活の変化から、寛永文化の朱子学（藤原惺窩・林羅山）・権現造と数寄屋造・狩野探幽・俵屋宗達・本阿弥光悦・お国焼＆色絵・仮名草子＆俳諧まで徹底出題！
+            </p>
+
+            <div class="bg-amber-50/90 rounded-2xl p-4 mb-6 text-left border border-amber-200">
+                <h3 class="font-bold text-amber-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-amber-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント33要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-amber-700 to-teal-700 hover:from-amber-600 hover:to-teal-600 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-amber-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-amber-700 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-amber-700 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-amber-700 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-amber-700 tracking-wider uppercase">桃山文化・寛永期の文化 (No.33)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-amber-700 mb-4">ランク判定中...</p>
+
+            <div class="bg-amber-50/90 rounded-2xl p-5 mb-5 border border-amber-200">
+                <div class="text-xs text-amber-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-amber-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-amber-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-amber-950">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-amber-700 hover:bg-amber-600 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント33要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-amber-100/80 text-xs">
+        高校日本史探究 授業プリントNo.33「桃山文化・寛永期の文化」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-amber-700"></i> 桃山文化・寛永期の文化（No.33）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント33の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🏯 1. 桃山文化（織豊期中心：豪壮・華麗・世俗的・南蛮文化）</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>建築</b>：<b>城郭建築</b>と書院造の居館・政庁。<b>姫路城</b>（白鷺城：五層の連立式天守閣・池田輝政築造）、伝聚楽第遺構の<b>西本願寺飛雲閣</b>・<b>大徳寺唐門</b>、伏見城遺構の<b>都久夫須麻神社本殿</b>（竹生島）、<b>妙喜庵待庵</b>（京都府大山崎町・千利休の草庵風茶室）。</li>
+                        <li><b>絵画・工芸・出版</b>：城郭を飾る金碧障壁画（濃絵）や水墨画・風俗画。狩野派の<b>狩野永徳</b>（『洛中洛外図屏風』『唐獅子図屏風』『檜図屏風』）・<b>狩野山楽</b>（『松鷹図』『牡丹図』）、長谷川派の<b>長谷川等伯</b>（『松林図屏風』『智積院襖絵』）、海北派の<b>海北友松</b>（『山水図屏風』）、風俗画（狩野吉信『職人尽図屏風』・狩野長信『花下遊楽図屏風』・『南蛮屏風』）。欄間彫刻、朝鮮陶工技術による有田焼・萩焼・薩摩焼・高取焼、在来系の楽焼（楽長次郎）・志野焼・織部焼・京焼（清水焼）。<b>慶長勅版</b>（後陽成天皇）。</li>
+                        <li><b>茶道・芸能・南蛮文化・生活</b>：<b>千利休</b>が佗茶を大成し、秀吉が<b>北野大茶湯</b>を主催。<b>天下の三宗匠</b>（<b>今井宗久・津田宗及・千利休</b>）、大名茶人（<b>織田有楽斎・古田織部</b>）。<b>阿国歌舞伎</b>（出雲の阿国）、<b>人形浄瑠璃</b>（琉球伝来の三味線＋操り人形）、<b>隆達節</b>（高三隆達）。ヴァリニャーノの活字印刷機による<b>キリシタン版（天草版）</b>。生活面では小袖・結髪、1日<b>3食化</b>、瓦葺き・2階建ての普及。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-teal-50 rounded-xl border border-teal-200">
+                    <span class="font-bold text-teal-900 block mb-1">🌸 2. 寛永期の文化（17世紀前半：落ち着き・伝統と新様式の融合）</span>
+                    <ul class="list-disc list-inside space-y-1 text-teal-950">
+                        <li><b>朱子学</b>：幕藩体制を支える大義名分論（上下の秩序）を重視。<b>藤原惺窩</b>（相国寺の僧・禅宗から独立させる）とその門人<b>林羅山</b>（建仁寺の僧・家康に登用）。</li>
+                        <li><b>建築</b>：華麗な霊廟建築の<b>権現造</b>（<b>日光東照宮</b>）と、茶室風を取り入れた簡素な<b>数寄屋造</b>（<b>桂離宮</b>〔智仁親王の別邸〕・<b>修学院離宮</b>〔後水尾天皇の山荘〕）。</li>
+                        <li><b>絵画・工芸・陶芸</b>：幕府御用絵師となった<b>狩野探幽</b>（『大徳寺方丈襖絵』）とその門人<b>久隅守景</b>（『夕顔棚納涼図屏風』）、朝廷絵所預の<b>土佐光起</b>。京都町衆出身の装飾画家<b>俵屋宗達</b>（『風神雷神図屏風』・琳派の先駆）。同じく町衆出身で家康から洛北<b>鷹ヶ峯</b>を与えられた<b>本阿弥光悦</b>（『舟橋蒔絵硯箱』）。陶芸では色絵陶器の<b>野々村仁清</b>（京都）、色絵磁器（<b>赤絵</b>）の<b>酒井田柿右衛門</b>（有田）、藩窯のお国焼（有田＝鍋島、薩摩＝島津、萩＝毛利、平戸＝松浦、高取＝黒田）。</li>
+                        <li><b>芸能・文芸</b>：<b>女歌舞伎</b>→風紀上の理由で禁止→<b>若衆歌舞伎</b>へ。読み物の<b>仮名草子</b>、俳諧では<b>松永貞徳</b>（貞門俳諧）と<b>西山宗因</b>（談林俳諧）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレチャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(523.25, 'triangle', now, 0.14, 0.25);        // C5
+                this.playTone(659.25, 'triangle', now + 0.08, 0.14, 0.25); // E5
+                this.playTone(783.99, 'triangle', now + 0.16, 0.14, 0.25); // G5
+                this.playTone(1046.50, 'sine', now + 0.24, 0.4, 0.28);     // C6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(155.56, 'sawtooth', now, 0.2, 0.2);          // D#3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-amber-700';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.33)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 桃山文化の建築（城郭・遺構） (No.33)",
+                question: "桃山文化を代表する建築物とその説明の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "西本願寺飛雲閣 ―― 徳川家康が築いた日光東照宮の遺構であり、権現造の代表的建築である。",
+                dummyAnswers: [
+                    "姫路城 ―― 別名を白鷺城といい、豊臣秀吉に続き池田輝政が五層の連立式天守閣を築造した。",
+                    "大徳寺唐門 ―― 豊臣秀吉が京都に建てた聚楽第の遺構と伝えられる豪華な門である。",
+                    "都久夫須麻神社本殿 ―― 琵琶湖北部の竹生島に残り、豊臣秀吉の伏見城の遺構と伝えられる。"
+                ],
+                explanation: "西本願寺飛雲閣は、大徳寺唐門とともに豊臣秀吉の「聚楽第」の遺構と伝えられる三層の数寄屋造風建築です！日光東照宮の権現造は寛永文化です。"
+            },
+            {
+                category: "2. 桃山文化の障壁画（狩野永徳・山楽） (No.33)",
+                question: "桃山文化における狩野派の画家とその代表作に関する説明として、誤っているものはどれか？",
+                correctAnswer: "狩野永徳は幕府の御用絵師として江戸へ下り、淡白で知的な画風を特徴とする『風神雷神図屏風』を描いた。",
+                dummyAnswers: [
+                    "狩野永徳は織田信長や豊臣秀吉に仕え、安土城や大坂城の障壁画を描いたほか、『唐獅子図屏風』『檜図屏風』『洛中洛外図屏風』などの代表作を残した。",
+                    "狩野永徳の養子となった狩野山楽は京都にとどまって京狩野の祖となり、『松鷹図』や『牡丹図』などの華麗な障壁画を描いた。",
+                    "桃山時代の城郭や寺院のふすま・壁面を飾る絵画を「障壁画」といい、金箔の地に鮮やかな彩色を施す濃絵（だみえ）が流行した。"
+                ],
+                explanation: "狩野永徳は安土城・大坂城の障壁画や『唐獅子図屏風』『檜図屏風』『洛中洛外図屏風』を描いた桃山絵画の第一人者です。『風神雷神図屏風』は寛永文化の俵屋宗達の代表作です。"
+            },
+            {
+                category: "3. 桃山文化の諸派の絵画（長谷川等伯・海北友松・風俗画） (No.33)",
+                question: "桃山文化における狩野派以外の画家や風俗画に関する説明として、誤っているものはどれか？",
+                correctAnswer: "長谷川等伯は水墨画の代表作『山水図屏風』を描き、海北友松は『松林図屏風』や『智積院襖絵』を描いた。",
+                dummyAnswers: [
+                    "長谷川派の祖である長谷川等伯は、霧の中に浮かぶ松林を水墨で表現した『松林図屏風』や華麗な濃絵の『智積院襖絵』を描いた。",
+                    "海北派の祖である海北友松は、減筆体を用いた迫力ある水墨画の代表作『山水図屏風』を描いた。",
+                    "当時の庶民や武士の生活・風俗を題材とした風俗画も盛んになり、狩野吉信の『職人尽図屏風』や狩野長信の『花下遊楽図屏風』、南蛮人の渡来を描いた『南蛮屏風』が作られた。"
+                ],
+                explanation: "『松林図屏風』と『智積院襖絵』が長谷川等伯、『山水図屏風』が海北友松の代表作です！作者の取り違えに注意しましょう。"
+            },
+            {
+                category: "4. 桃山文化の茶道（千利休・三宗匠・大名茶人） (No.33)",
+                question: "桃山時代の茶道（茶の湯）の発展に関する説明として、誤っているものはどれか？",
+                correctAnswer: "千利休は京都府大山崎町に豪華な黄金の茶室「妙喜庵待庵」を建て、庶民だけの茶会である「北野大茶湯」を主催した。",
+                dummyAnswers: [
+                    "堺の町衆出身の千利休（宗易）は、村田珠光・武野紹鷗から受け継いだ佗茶（わびちゃ）を大成し、織田信長や豊臣秀吉に茶頭として仕えた。",
+                    "千利休が現存する草庵風の茶室として設計したと伝えられるのが、京都府大山崎町の妙喜庵待庵である。",
+                    "1587年には豊臣秀吉が身分を問わず茶を愛好する人々を集めて「北野大茶湯」を主催し、今井宗久・津田宗及・千利休は「天下の三宗匠」と称されたほか、織田有楽斎や古田織部などの大名茶人も活躍した。"
+                ],
+                explanation: "妙喜庵待庵は質素な二畳敷きの「草庵風の茶室」であり、「北野大茶湯」を主催したのは豊臣秀吉です！"
+            },
+            {
+                category: "5. 桃山文化の芸能（阿国歌舞伎・人形浄瑠璃・隆達節） (No.33)",
+                question: "桃山文化において町衆を中心に発展した新しい芸能に関する説明として、正しいものはどれか？",
+                correctAnswer: "出雲大社の巫女と称するお国が京都で始めた「阿国歌舞伎（かぶき踊）」が大人気となったほか、琉球から伝来した三味線と操り人形・浄瑠璃節が結びついた「人形浄瑠璃」や、高三隆達が創始した小歌の一種「隆達節」が流行した。",
+                dummyAnswers: [
+                    "出雲の阿国が江戸で始めた阿国歌舞伎は、幕府の命令により最初から成人男性のみが演じる野郎歌舞伎として成立した。",
+                    "人形浄瑠璃はポルトガル宣教師が伝えたパイプオルガンと能楽が結びついて誕生した宗教劇である。",
+                    "能楽は桃山時代になると幕府から全面的に禁止され、装束や調度もすべて廃止された。"
+                ],
+                explanation: "桃山期には町衆が芸能の担い手となり、阿国歌舞伎、琉球伝来の三味線を取り入れた人形浄瑠璃、高三隆達の隆達節などが流行しました。"
+            },
+            {
+                category: "6. 南蛮文化と生活の変化 (No.33)",
+                question: "桃山文化における「南蛮文化」の受容と当時の人々の生活の変化に関する説明として、誤っているものはどれか？",
+                correctAnswer: "食事はそれまでの1日3食から朝夕の1日2食へと減少し、米食や雑穀食は一切食べられなくなった。",
+                dummyAnswers: [
+                    "1590年に再来日したイエズス会巡察師ヴァリニャーノが活字印刷機をもたらしたことで、ローマ字や国字を用いた「キリシタン版（天草版）」が印刷された。",
+                    "ヨーロッパ人との接触を通じて天文学・地理学・医学・造船術・航海術・鉱山技術などが伝わり、カステラやタバコ（喫煙）、マント・襦袢などの衣服・風俗も広まった。",
+                    "衣食住の生活面では、小袖や結髪が普及し、食事が朝夕2回から1日3回へと定着し、都市の住居も茅葺き・板葺きの平屋建てから瓦葺き・2階建てが増えた。"
+                ],
+                explanation: "桃山時代以降、産業や流通の発達に伴って食事は従来の朝夕2回から「1日3回（3食）」へと変化しました！"
+            },
+            {
+                category: "7. 寛永期の文化の特徴と朱子学 (No.33)",
+                question: "17世紀前半の「寛永期の文化」における朱子学の興隆に関する説明として、誤っているものはどれか？",
+                correctAnswer: "林羅山は相国寺の僧であったが、朱子学を厳しく批判してキリスト教の布教を幕府に提言した。",
+                dummyAnswers: [
+                    "寛永期の文化は桃山文化の豪華さを継承しつつ、幕藩体制の安定や鎖国・禁教政策を反映して落ち着きと伝統回帰の傾向を示した。",
+                    "君臣の別や上下の秩序を重んじる朱子学（大義名分論）は、幕藩体制の身分秩序を支える官学的な倫理思想として重視された。",
+                    "相国寺の僧であった藤原惺窩が朱子学を禅宗から独立させ、その門人である建仁寺の僧・林羅山が徳川家康に登用されて幕府の文教政策の基礎を築いた。"
+                ],
+                explanation: "相国寺の僧から朱子学を独立させたのが「藤原惺窩」、その弟子で建仁寺の僧から家康に登用されたのが「林羅山」です！"
+            },
+            {
+                category: "8. 寛永期の建築（権現造と数寄屋造） (No.33)",
+                question: "寛永期の文化を代表する建築様式と代表作に関する説明として、誤っているものはどれか？",
+                correctAnswer: "桂離宮と修学院離宮は徳川家康をまつる霊廟建築であり、極彩色の彫刻で飾られた「権現造」の代表作である。",
+                dummyAnswers: [
+                    "3代将軍徳川家光によって大造営された日光東照宮は、徳川家康をまつる霊廟建築であり、本殿と拝殿を石の間でつなぐ「権現造」の代表である。",
+                    "後陽成天皇の弟・智仁親王の別邸として造営された桂離宮は、茶室風の簡素で洗練された意匠を取り入れた「数寄屋造」の代表である。",
+                    "後水尾上皇の山荘として造営された修学院離宮も、自然の地形と調和した「数寄屋造」の代表作である。"
+                ],
+                explanation: "「権現造」の代表は霊廟建築である日光東照宮であり、茶室風を取り入れた「数寄屋造」の代表が桂離宮（智仁親王）と修学院離宮（後水尾天皇）です！"
+            },
+            {
+                category: "9. 寛永期の絵画（狩野探幽・久隅守景・土佐光起） (No.33)",
+                question: "寛永期の文化における絵画の動向に関する説明として、誤っているものはどれか？",
+                correctAnswer: "狩野探幽は朝廷の絵所預に就任し、庶民的な画題を描いた『夕顔棚納涼図屏風』を制作した。",
+                dummyAnswers: [
+                    "狩野永徳の孫である狩野探幽は江戸へ下って幕府の御用絵師となり、従来の豪壮な画風を優美で知的なものへと洗練させ、『大徳寺方丈襖絵』などを描いた。",
+                    "狩野探幽の門人である久隅守景は、農民の夕涼みの情景を風雅に描いた『夕顔棚納涼図屏風』を残した。",
+                    "大和絵の伝統を継ぐ土佐派では、土佐光起が朝廷の絵所預に任じられて朝廷画壇の再興を果たした。"
+                ],
+                explanation: "幕府の御用絵師が「狩野探幽」（『大徳寺方丈襖絵』）、その門人が「久隅守景」（『夕顔棚納涼図屏風』）、朝廷の絵所預が「土佐光起」です！"
+            },
+            {
+                category: "10. 俵屋宗達と本阿弥光悦（町衆の芸術） (No.33)",
+                question: "寛永期の文化において京都の町衆出身として活躍した俵屋宗達と本阿弥光悦に関する説明として、誤っているものはどれか？",
+                correctAnswer: "本阿弥光悦は江戸幕府から長崎の出島を与えられて工房を開き、金地にユーモラスな神々を描いた『風神雷神図屏風』を制作した。",
+                dummyAnswers: [
+                    "京都の町衆出身の画家・俵屋宗達は、金地に大胆な構図とユーモラスな表現で一対の神を描いた『風神雷神図屏風』を制作し、のちの「琳派」の先駆となった。",
+                    "同じく京都の町衆出身の本阿弥光悦は、書道・蒔絵・陶芸などに優れたマルチアーティストであり、徳川家康から洛北の鷹ヶ峯の地を与えられて芸術村（工房）を開いた。",
+                    "本阿弥光悦の代表的な工芸作品として、鉛板や貝殻（螺鈿）を大胆に用いた『舟橋蒔絵硯箱』がある。"
+                ],
+                explanation: "『風神雷神図屏風』が俵屋宗達、家康から洛北・鷹ヶ峯を与えられて『舟橋蒔絵硯箱』などを制作したのが本阿弥光悦です！"
+            },
+            {
+                category: "11. 桃山〜寛永期の陶芸（お国焼と色絵） (No.33)",
+                question: "桃山〜寛永期の陶芸の発展に関する説明として、誤っているものはどれか？",
+                correctAnswer: "有田の酒井田柿右衛門は京都で色絵陶器を完成させ、京都の野々村仁清は有田で赤絵磁器を創始した。",
+                dummyAnswers: [
+                    "文禄・慶長の役の際に連行された朝鮮人陶工の技術によって各地で「お国焼」が起こり、肥前の有田焼（鍋島氏）、薩摩の薩摩焼（島津氏）、長門の萩焼（毛利氏）、肥前の平戸焼（松浦氏）、筑前の高取焼（黒田氏）などが発展した。",
+                    "在来の系統や茶の湯の流行に伴う陶器としては、京都の楽長次郎による楽焼や、東山・清水寺付近で焼かれた京焼（清水焼）、美濃の志野焼・織部焼などがある。",
+                    "寛永期以降の色絵陶芸では、京都の野々村仁清が華麗な色絵陶器を大成し、肥前有田の酒井田柿右衛門が色絵磁器（赤絵）の技法を完成させた。"
+                ],
+                explanation: "京都で「色絵陶器」を大成したのが野々村仁清、肥前有田で「色絵磁器（赤絵）」を完成させたのが酒井田柿右衛門です！"
+            },
+            {
+                category: "12. 寛永期の芸能・文芸（若衆歌舞伎・仮名草子・俳諧） (No.33)",
+                question: "寛永期の文化における芸能および文芸の展開に関する説明として、正しいものはどれか？",
+                correctAnswer: "阿国歌舞伎に始まる女歌舞伎が風紀を乱すとして幕府に禁止されると美少年が演じる若衆歌舞伎が流行し、文芸では仮名混じりの通俗的な読み物である仮名草子や、松永貞徳の貞門俳諧・西山宗因の談林俳諧が盛んになった。",
+                dummyAnswers: [
+                    "寛永期には幕府が若衆歌舞伎を奨励して公式の儀式に取り入れ、松永貞徳が『風姿花伝』を著して能楽を大成した。",
+                    "仮名草子はすべて漢文のみで書かれた幕府の公式歴史書であり、庶民が読むことは厳しく禁じられていた。",
+                    "西山宗因は古風で形式を重んじる貞門俳諧を創始し、松永貞徳は自由で奇抜な談林俳諧を創始した。"
+                ],
+                explanation: "女歌舞伎禁止後は「若衆歌舞伎」が流行し（のちにこれも禁止され野郎歌舞伎へ）、文芸では仮名草子や、松永貞徳の「貞門俳諧」、西山宗因の「談林俳諧」が栄えました。"
+            },
+            {
+                category: "13. 慶長勅版とキリシタン版（出版文化） (No.33)",
+                question: "桃山〜江戸初期の活字印刷・出版に関する説明として、正しいものはどれか？",
+                correctAnswer: "朝鮮出兵によって伝来した活字印刷術の影響を受けて後陽成天皇の勅命により「慶長勅版」が刊行されたほか、ヴァリニャーノがもたらした西洋活字印刷機によってイエズス会が「キリシタン版（天草版）」を出版した。",
+                dummyAnswers: [
+                    "慶長勅版はイエズス会のザビエルが安土城で印刷したキリスト教の聖書であり、天草版は後水尾天皇が刊行した和歌集である。",
+                    "桃山時代には活字印刷技術が一切存在せず、すべての書物が手書きの写本のみで作られていた。",
+                    "ヴァリニャーノは江戸幕府の命を受けて日光東照宮で『大日本史』を活字印刷した。"
+                ],
+                explanation: "朝鮮から伝来した活字印刷術による「慶長勅版（後陽成天皇）」と、ヴァリニャーノがもたらした活字印刷機による「キリシタン版（天草版）」の2つの系統を押さえましょう。"
+            },
+            {
+                category: "14. 城郭の天守形式と桃山建築 (No.33)",
+                question: "プリントNo.33に示されている城郭の天守構造の分類と代表例に関する説明として、正しいものはどれか？",
+                correctAnswer: "丸岡城は「独立式」、彦根城は「複合式」、大坂城は「連結式」、犬山城（名古屋城）は「複合連結式」、そして姫路城（松本城）は複数の天守を渡櫓で結んだ「連立式」に分類される。",
+                dummyAnswers: [
+                    "姫路城は天守が1つだけ独立して建つ「独立式」であり、丸岡城は五層の「連立式」である。",
+                    "桃山時代の城郭建築は戦乱がなくなったため石垣や天守がすべて廃止され、藁葺きの平屋建てに統一された。",
+                    "姫路城の五層天守閣は鎌倉時代に源頼朝が築造し、一度も改修されずに現在に残っている。"
+                ],
+                explanation: "天守の分類では、独立式（丸岡城）、複合式（彦根城）、連結式（大坂城）、複合連結式（犬山城・名古屋城）、連立式（姫路城・松本城）が特徴的です！"
+            },
+            {
+                category: "15. 茶道の系譜（村田珠光〜千利休〜三千家・遠州流） (No.33)",
+                question: "プリントNo.33の茶道系譜に関する説明として、誤っているものはどれか？",
+                correctAnswer: "千利休の孫たちの代になると茶道は完全に廃絶し、表千家・裏千家・武者小路千家の三千家は明治時代まで一度も成立しなかった。",
+                dummyAnswers: [
+                    "東山文化の村田珠光から始まった佗茶は、戦国期の武野紹鷗を経て堺の町衆・千利休（宗易）によって大成された。",
+                    "千利休の孫たちの代には、千宗左（表千家の祖）・千宗室（裏千家の祖）・千宗守（武者小路千家の祖）の三千家が分立した。",
+                    "利休の弟子である大名茶人・古田織部の流れをくむ小堀遠州は、武家茶道である遠州流の祖となった。"
+                ],
+                explanation: "千利休の孫の代に表千家（宗左）・裏千家（宗室）・武者小路千家（宗守）の三千家が成立し、また古田織部の弟子・小堀遠州が遠州流を開きました。"
+            },
+            {
+                category: "16. 狩野派の系譜（正信・元信・永徳・山楽・探幽） (No.33)",
+                question: "室町時代から江戸初期にかけて画壇の主流となった狩野派の系譜に関する説明として、正しいものはどれか？",
+                correctAnswer: "室町中期の狩野正信・元信父子が基礎を築き、桃山期には永徳・山楽が活躍し、寛永期には永徳の孫である狩野探幽が幕府の御用絵師となって江戸狩野の礎を築いた。",
+                dummyAnswers: [
+                    "狩野探幽が室町幕府の御用絵師として狩野派を創始し、その孫の狩野正信が江戸時代に『洛中洛外図屏風』を描いた。",
+                    "狩野山楽は江戸幕府の御用絵師となって長崎へ移住し、西洋油絵の技法を日本に広めた。",
+                    "久隅守景は狩野正信の師匠であり、鎌倉時代に『唐獅子図屏風』を制作した。"
+                ],
+                explanation: "正信→元信→（松栄）→永徳→光信・孝信→探幽（および永徳の養子・山楽、探幽の門人・久隅守景）という狩野派の流れを整理しておきましょう！"
+            },
+            {
+                category: "17. 桃山文化と寛永文化の作品・作者の組合せ確認 (No.33)",
+                question: "次の作品と作者（または造営者）の組み合わせのうち、正しいものはどれか？",
+                correctAnswer: "『舟橋蒔絵硯箱』 ―― 本阿弥光悦",
+                dummyAnswers: [
+                    "『松林図屏風』 ―― 狩野探幽",
+                    "『風神雷神図屏風』 ―― 長谷川等伯",
+                    "『大徳寺方丈襖絵』 ―― 俵屋宗達"
+                ],
+                explanation: "『舟橋蒔絵硯箱』＝本阿弥光悦（正解）、『松林図屏風』＝長谷川等伯、『風神雷神図屏風』＝俵屋宗達、『大徳寺方丈襖絵』＝狩野探幽です。"
+            },
+            {
+                category: "18. 桃山文化と寛永文化の時期区分 (No.33)",
+                question: "次の①〜④の文化事象のうち、「桃山文化」ではなく「寛永期の文化（17世紀前半）」に属するものはどれか？",
+                correctAnswer: "林羅山による朱子学の幕府登用と、日光東照宮・桂離宮の造営",
+                dummyAnswers: [
+                    "狩野永徳による『唐獅子図屏風』の制作と、姫路城の連立式天守閣の築造",
+                    "千利休による佗茶の大成と、豊臣秀吉主催の北野大茶湯の開催",
+                    "ヴァリニャーノによる活字印刷機の伝来と、キリシタン版（天草版）の刊行"
+                ],
+                explanation: "桃山文化＝織豊政権期（16世紀後半）、寛永期の文化＝江戸初期・17世紀前半（家康〜家光期）の区分を明確にしましょう！"
+            },
+            {
+                category: "19. お国焼と大名家の組み合わせ (No.33)",
+                question: "江戸時代初期に朝鮮人陶工の技術を導入して発展した「お国焼」と、それを保護した大名家の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "萩焼 ―― 薩摩の島津氏",
+                dummyAnswers: [
+                    "有田焼 ―― 肥前の鍋島氏",
+                    "薩摩焼 ―― 薩摩の島津氏",
+                    "高取焼 ―― 筑前の黒田氏"
+                ],
+                explanation: "長門の「萩焼」を保護したのは毛利氏です！薩摩の島津氏が保護したのは「薩摩焼」、肥前の松浦氏が保護したのは「平戸焼」です。"
+            },
+            {
+                category: "20. プリントNo.33 総合確認問題 (No.33)",
+                question: "プリントNo.33「桃山文化・寛永期の文化」の全体像をまとめた説明として、最も適切なものはどれか？",
+                correctAnswer: "織豊期の桃山文化は新興大名や町衆の気風・南蛮文化を反映した豪壮華麗な文化であり、続く17世紀前半の寛永期の文化はそれを継承しつつ、幕藩体制の安定や鎖国・禁教を背景に朱子学や伝統美と調和した落ち着いた文化へと発展した。",
+                dummyAnswers: [
+                    "桃山文化はキリスト教を厳しく弾圧して南蛮文化を完全に排除した地味な文化であり、寛永期の文化は再び戦国乱世の気風を取り戻してキリスト教布教が自由化された。",
+                    "桃山文化の担い手はすべて公家と禅僧であり、寛永期の文化では茶道・歌舞伎・陶芸などの町人文化がすべて禁止された。",
+                    "朱子学は桃山文化期に千利休が創始し、寛永期には林羅山がキリスト教と融合させて『風神雷神図屏風』を描いた。"
+                ],
+                explanation: "桃山文化（織豊期：豪壮・華麗・南蛮文化・町衆の活力）から寛永期の文化（17世紀前半：幕藩体制の安定・朱子学・伝統美と新様式の洗練）への流れを完璧に押さえましょう！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-amber-50 hover:border-amber-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-amber-700 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-amber-700 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-amber-50', 'hover:border-amber-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：桃山文化・寛永期の文化 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！姫路城・障壁画・千利休・阿国歌舞伎・南蛮文化から、朱子学・日光東照宮・桂離宮・俵屋宗達・本阿弥光悦まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！桃山文化と寛永文化の作品・作者・建築様式の違いがしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント33要点まとめ」ボタンから、障壁画の作者や権現造と数寄屋造の違いを再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.33をもう一度チェック！①桃山文化（織豊期：豪壮・華麗・南蛮文化）と②寛永期の文化（17世紀前半：朱子学・権現造＆数寄屋造・町衆芸術）の2つに分けて整理しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
